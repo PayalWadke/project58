@@ -106,7 +106,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
 </nav>
 <script>
 const KEY='project58-v1';
-const defaults={water:{},protein:{},checks:{},notes:{},workoutNotes:{},reflections:{},weights:[],mealChecks:{},workoutChecks:{},foodLogs:{}};
+const defaults={water:{},protein:{},checks:{},notes:{},workoutNotes:{},reflections:{},weights:[],mealChecks:{},workoutChecks:{},foodLogs:{},customFoods:{}};
 let data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
 const today=()=>new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
@@ -123,57 +123,166 @@ function saveNote(){data.notes[today()]=document.getElementById('dailyNote').val
 function saveWorkoutNote(){data.workoutNotes[today()]=document.getElementById('workoutNote').value;save();document.getElementById('workoutSaved').textContent='Saved'}
 function saveReflection(){data.reflections[today()]=document.getElementById('reflection').value;save();document.getElementById('reflectionSaved').textContent='Saved'}
 
+
 const foodLibrary = {
  "1 medium roti":{cal:110,protein:3.5},
- "½ cup cooked rice":{cal:105,protein:2},
+ "2 medium rotis":{cal:220,protein:7},
+ "1 paratha":{cal:220,protein:5},
  "1 cup cooked rice":{cal:205,protein:4},
+ "1/2 cup cooked rice":{cal:103,protein:2},
+ "1 cup brown rice":{cal:215,protein:5},
  "1 cup dal":{cal:210,protein:12},
+ "1 cup moong dal":{cal:190,protein:14},
+ "1 cup masoor dal":{cal:200,protein:14},
+ "1 cup toor dal":{cal:210,protein:12},
  "1 cup rajma":{cal:220,protein:14},
  "1 cup chole":{cal:260,protein:13},
+ "1 cup cooked chickpeas":{cal:269,protein:14.5},
+ "1 cup cooked black beans":{cal:227,protein:15},
  "100 g paneer":{cal:290,protein:19},
+ "100 g low fat paneer":{cal:170,protein:23},
  "100 g tofu":{cal:145,protein:16},
+ "100 g tempeh":{cal:195,protein:20},
  "2 eggs":{cal:150,protein:13},
+ "1 boiled egg":{cal:75,protein:6.3},
  "170 g Greek yogurt":{cal:120,protein:17},
  "1 cup plain curd":{cal:145,protein:8},
- "1 bowl poha":{cal:250,protein:6},
- "1 besan chilla":{cal:160,protein:7},
- "1 cup cooked oats":{cal:155,protein:6},
- "1 medium banana":{cal:105,protein:1.3},
- "1 medium apple":{cal:95,protein:0.5},
- "15 g almonds":{cal:87,protein:3.2},
+ "1 cup skim milk":{cal:85,protein:8},
+ "1 scoop whey protein":{cal:120,protein:24},
  "30 g roasted chana":{cal:120,protein:6},
- "1 tbsp peanut butter":{cal:95,protein:4},
- "1 cup vegetable khichdi":{cal:230,protein:8},
+ "1 bowl poha":{cal:250,protein:6},
+ "1 bowl vegetable upma":{cal:220,protein:6},
+ "1 besan chilla":{cal:160,protein:7},
+ "1 moong dal chilla":{cal:140,protein:9},
+ "1 cup cooked oats":{cal:155,protein:6},
  "1 dosa":{cal:170,protein:4},
+ "1 masala dosa":{cal:300,protein:7},
  "1 idli":{cal:60,protein:2},
  "1 cup sambar":{cal:130,protein:6},
+ "1 cup vegetable khichdi":{cal:230,protein:8},
+ "1 cup vegetable pulao":{cal:250,protein:5},
  "1 cup cooked quinoa":{cal:222,protein:8},
- "1 scoop whey protein":{cal:120,protein:24}
+ "1 bowl vegetable soup":{cal:100,protein:3},
+ "1 bowl tomato soup":{cal:90,protein:2},
+ "1 cup steamed mixed vegetables":{cal:70,protein:3},
+ "1 cup steamed broccoli":{cal:55,protein:3.7},
+ "1 cup steamed cauliflower":{cal:29,protein:2.3},
+ "1 cup cooked spinach":{cal:41,protein:5.3},
+ "1 cup cooked carrots":{cal:55,protein:1.2},
+ "1 cup green beans":{cal:44,protein:2.4},
+ "1 cup zucchini":{cal:27,protein:2},
+ "1 cup mushrooms":{cal:35,protein:3.4},
+ "1 cup cabbage":{cal:35,protein:1.8},
+ "1 cup cucumber":{cal:16,protein:0.7},
+ "1 cup lettuce":{cal:8,protein:0.5},
+ "1 cup bell peppers":{cal:39,protein:1.5},
+ "1 medium sweet potato":{cal:115,protein:2},
+ "1 medium potato":{cal:160,protein:4},
+ "1 cup peas":{cal:134,protein:8.6},
+ "1 cup corn":{cal:143,protein:5},
+ "1 medium banana":{cal:105,protein:1.3},
+ "1 medium apple":{cal:95,protein:0.5},
+ "1 orange":{cal:62,protein:1.2},
+ "1 cup strawberries":{cal:49,protein:1},
+ "1 cup blueberries":{cal:84,protein:1.1},
+ "1 cup papaya":{cal:55,protein:0.9},
+ "1 cup watermelon":{cal:46,protein:0.9},
+ "15 g almonds":{cal:87,protein:3.2},
+ "15 g walnuts":{cal:98,protein:2.3},
+ "1 tbsp peanut butter":{cal:95,protein:4},
+ "1 tbsp chia seeds":{cal:58,protein:2},
+ "1 tbsp flaxseeds":{cal:55,protein:1.9},
+ "1 slice whole wheat bread":{cal:80,protein:4},
+ "2 slices whole wheat bread":{cal:160,protein:8},
+ "1 cup cooked pasta":{cal:200,protein:7},
+ "1 cup cooked noodles":{cal:220,protein:7},
+ "1 veggie sandwich":{cal:250,protein:8},
+ "1 bowl salad":{cal:80,protein:3},
+ "1 tbsp olive oil":{cal:119,protein:0},
+ "1 tsp cooking oil":{cal:40,protein:0},
+ "1 tbsp ghee":{cal:112,protein:0},
+ "1 cup cooked chicken":{cal:230,protein:43}
 };
+
+
 function setupFoodDiary(){
  const dl=document.getElementById('foodOptions');
- dl.innerHTML=Object.keys(foodLibrary).map(n=>`<option value="${n}">`).join('');
+ const allFoods={...foodLibrary,...(data.customFoods||{})};
+
+ dl.innerHTML=Object.keys(allFoods)
+  .sort()
+  .map(n=>`<option value="${n}">`)
+  .join('');
+
  document.getElementById('foodName').addEventListener('change',fillFoodEstimate);
  document.getElementById('foodName').addEventListener('input',fillFoodEstimate);
- document.getElementById('foodDateLabel').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+
+ document.getElementById('foodDateLabel').textContent=
+  new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+
  renderFoodLog();
 }
+
 function fillFoodEstimate(){
- const name=document.getElementById('foodName').value.trim(), item=foodLibrary[name];
- if(item){document.getElementById('foodCalories').value=item.cal;document.getElementById('foodProtein').value=item.protein;}
+ const name=document.getElementById('foodName').value.trim();
+ const item=(data.customFoods||{})[name]||foodLibrary[name];
+
+ if(item){
+  document.getElementById('foodCalories').value=item.cal;
+  document.getElementById('foodProtein').value=item.protein;
+  document.getElementById('foodSaved').textContent='Estimate filled automatically';
+ }else{
+  document.getElementById('foodSaved').textContent=
+   name ? 'New food: enter calories and protein manually. It can be saved for next time.' : '';
+ }
 }
+
 function addFood(){
  const name=document.getElementById('foodName').value.trim();
  const cal=Number(document.getElementById('foodCalories').value);
  const protein=Number(document.getElementById('foodProtein').value);
- if(!name||!Number.isFinite(cal)||!Number.isFinite(protein)||cal<0||protein<0){
-  document.getElementById('foodSaved').textContent='Enter a food, calories and protein estimate.';return;
+
+ if(!name ||
+    document.getElementById('foodCalories').value==='' ||
+    document.getElementById('foodProtein').value==='' ||
+    !Number.isFinite(cal) ||
+    !Number.isFinite(protein) ||
+    cal<0 || protein<0){
+  document.getElementById('foodSaved').textContent=
+   'Enter a food name, calories and protein estimate.';
+  return;
  }
- const entry={id:Date.now(),meal:document.getElementById('foodMeal').value,name,cal,protein};
- const log=data.foodLogs[today()]||[];log.push(entry);data.foodLogs[today()]=log;save();
- document.getElementById('foodName').value='';document.getElementById('foodCalories').value='';document.getElementById('foodProtein').value='';
- document.getElementById('foodSaved').textContent='Added';renderFoodLog();
+
+ // Save new foods for future use.
+ if(!foodLibrary[name]){
+  data.customFoods=data.customFoods||{};
+  data.customFoods[name]={cal,protein};
+ }
+
+ const entry={
+  id:Date.now(),
+  meal:document.getElementById('foodMeal').value,
+  name,cal,protein
+ };
+
+ const log=data.foodLogs[today()]||[];
+ log.push(entry);
+ data.foodLogs[today()]=log;
+
+ save();
+
+ document.getElementById('foodName').value='';
+ document.getElementById('foodCalories').value='';
+ document.getElementById('foodProtein').value='';
+
+ document.getElementById('foodSaved').textContent=
+  foodLibrary[name]?'Food added!':
+  'Food added and saved to your custom foods!';
+
+ setupFoodDiary();
+ renderFoodLog();
 }
+
 function removeFood(id){data.foodLogs[today()]=(data.foodLogs[today()]||[]).filter(x=>x.id!==id);save();renderFoodLog()}
 function clearFoodLog(){if(!confirm("Clear all food entries for today?"))return;data.foodLogs[today()]=[];save();renderFoodLog();document.getElementById('foodSaved').textContent='Cleared'}
 function renderFoodLog(){
