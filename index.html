@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Project 58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Project 58 — Your wellness journey</title>
+<style>
+:root{--ink:#29251f;--muted:#81786d;--paper:#f6efe7;--card:#fffdf9;--peach:#e8a98d;--sage:#a9b9a0;--line:#e9dfd4;--plum:#786276;--gold:#d7b56d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:20px 16px 96px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}.brand{font-size:12px;letter-spacing:.19em;font-weight:800;color:var(--plum)}.date{font-size:12px;color:var(--muted)}
+h1{font-family:Georgia,serif;font-size:34px;line-height:1.05;font-weight:500;margin:8px 0}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 20px}
+.hero{background:#e9d8ca;border-radius:24px;padding:22px;position:relative;overflow:hidden;margin-bottom:16px}.hero:after{content:"58";position:absolute;right:12px;bottom:-35px;font:italic 120px Georgia;color:#ffffff55}.hero p{margin:0 0 6px;color:#66594e;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.hero strong{font:italic 27px Georgia;display:block;max-width:75%;line-height:1.15}.hero small{display:block;margin-top:10px;color:#66594e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:12px}.card h2{font:22px Georgia;font-weight:500;margin:0 0 12px}.card h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.45}.metric{font:29px Georgia;margin:4px 0}.pill{display:inline-block;background:#f1e7dd;border-radius:30px;padding:6px 10px;font-size:11px;color:#65594e}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:8px 10px;border-radius:14px;min-width:64px}nav button.active{background:#f1e7dd;color:var(--ink);font-weight:700}nav span{display:block;font-size:19px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}
+button,.btn{cursor:pointer}button.primary,.btn{border:0;background:var(--ink);color:white;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:650}button.secondary{border:1px solid var(--line);background:#fffaf4;border-radius:11px;padding:9px 12px;color:var(--ink);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:8px;background:#eee5dc;border-radius:10px;overflow:hidden;margin:9px 0}.progress>i{display:block;height:100%;background:var(--sage);width:0;border-radius:10px}
+.counter{display:flex;align-items:center;gap:10px}.counter button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:white;font-size:18px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0e9e1;font-size:13px;line-height:1.4}.check:last-child{border:0}.check input{accent-color:#71866c;width:17px;height:17px;margin-top:1px}
+.mealday{margin:10px 0}.mealday summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0}.meal{padding:10px 0;border-top:1px solid #f0e9e1;font-size:13px}.meal b{display:block;font-size:11px;color:var(--plum);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+input[type=number],input[type=date],textarea{width:100%;border:1px solid var(--line);background:#fffaf4;border-radius:11px;padding:11px;color:var(--ink);font:14px inherit;margin:6px 0 10px}
+textarea{min-height:86px;resize:vertical}.stat{font:24px Georgia}.chart{width:100%;height:180px;background:#fffaf4;border-radius:14px;margin-top:10px}
+.small{font-size:11px;color:var(--muted)}.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.week{display:flex;gap:5px;margin-top:10px}.week i{height:7px;flex:1;background:#eee5dc;border-radius:8px}.week i.done{background:var(--sage)}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
+@media(min-width:600px){.app{padding:28px 24px 100px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div class="brand">PROJECT 58</div><div class="date" id="todayDate"></div></div>
+ <section class="hero"><p>Slow progress is still progress</p><strong>A little better, a little stronger, every day.</strong><small>Your goal: 78 kg → 58 kg · one day at a time.</small></section>
+
+ <main id="today" class="page active">
+  <h1>Today, gently.</h1><div class="sub">Build consistency, not pressure. Small promises kept add up.</div>
+  <div class="grid">
+   <div class="card"><div class="tag">Water</div><div class="metric"><span id="waterNum">0</span><small> / 8</small></div><div class="counter"><button onclick="changeWater(-1)">−</button><button onclick="changeWater(1)">+</button><span class="muted">glasses</span></div><div class="progress"><i id="waterBar"></i></div></div>
+   <div class="card"><div class="tag">Protein goal</div><div class="metric"><span id="proteinNum">0</span><small> / 100 g</small></div><input aria-label="Protein grams" type="range" min="0" max="130" value="0" id="proteinRange" oninput="setProtein(this.value)" style="width:100%;accent-color:#786276"><div class="muted">Aim for roughly 95–110 g.</div></div>
+  </div>
+  <div class="card"><div class="row"><h2>Daily check-in</h2><span class="pill" id="checkCount">0 / 5</span></div><div id="dailyChecks"></div><div class="progress"><i id="checkBar"></i></div></div>
+  <div class="card"><h2>A thought for today</h2><textarea id="dailyNote" placeholder="How are you feeling? What do you need today?"></textarea><button class="primary" onclick="saveNote()">Save note</button><span class="small" id="noteSaved" style="margin-left:8px"></span></div>
+ </main>
+
+ <main id="meals" class="page">
+  <h1>Eat well, feel good.</h1><div class="sub">A flexible Indian-leaning, mostly vegetarian plan. Swap meals freely and adjust portions to your appetite.</div>
+  <div class="card">
+   <div class="row"><h2>My meals today</h2><span class="pill" id="foodDateLabel">Today</span></div>
+   <p class="muted">Log what you actually eat. Estimates are approximate, especially for homemade recipes.</p>
+   <div class="grid">
+    <div><label class="small" for="foodMeal">Meal</label><select id="foodMeal" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffaf4"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></div>
+    <div><label class="small" for="foodName">Food</label><input id="foodName" list="foodOptions" placeholder="e.g. 1 roti" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffaf4"><datalist id="foodOptions"></datalist></div>
+   </div>
+   <div class="grid">
+    <div><label class="small" for="foodCalories">Calories (kcal)</label><input id="foodCalories" type="number" min="0" placeholder="Estimate" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffaf4"></div>
+    <div><label class="small" for="foodProtein">Protein (g)</label><input id="foodProtein" type="number" min="0" step=".1" placeholder="Estimate" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fffaf4"></div>
+   </div>
+   <div class="row" style="margin-top:8px"><span class="small">Choose a common food to autofill estimates, or enter your own values.</span><button class="secondary" onclick="addFood()">＋ Add food</button></div>
+   <div class="grid" style="margin-top:14px">
+    <div class="card" style="margin:0;background:#f8f1e9"><div class="tag">Calories logged</div><div class="metric"><span id="foodCalTotal">0</span><small> kcal</small></div><div class="muted">Daily guide: 1,650–1,750</div></div>
+    <div class="card" style="margin:0;background:#f8f1e9"><div class="tag">Protein logged</div><div class="metric"><span id="foodProteinTotal">0</span><small> g</small></div><div class="muted">Daily guide: 95–110 g</div></div>
+   </div>
+   <div id="foodLog" style="margin-top:12px"></div>
+   <div class="row" style="margin-top:10px"><button class="secondary" onclick="clearFoodLog()">Clear today's food log</button><span class="small" id="foodSaved"></span></div>
+  </div>
+  <div class="card"><div class="row"><h2>Meal plan</h2><span class="pill">7 days</span></div><div id="mealPlan"></div></div>
+  <div class="card"><h2>Simple portion guide</h2>
+   <div class="check"><span>🥣</span><div><b>Dal / beans</b><div class="muted">About 1 cup cooked per meal.</div></div></div>
+   <div class="check"><span>🫓</span><div><b>Roti / rice</b><div class="muted">1–2 medium rotis or about ½–1 cup cooked rice, depending on hunger and activity.</div></div></div>
+   <div class="check"><span>🥛</span><div><b>Protein add-ons</b><div class="muted">Greek yogurt, paneer, tofu, eggs, soy or roasted chana. Check labels for protein.</div></div></div>
+   <div class="check"><span>🥬</span><div><b>Plants + fats</b><div class="muted">Include vegetables or fruit and measure cooking oil, nuts and spreads.</div></div></div>
+  </div>
+ </main>
+
+ <main id="workout" class="page">
+  <h1>Move with care.</h1><div class="sub">Start where you are. One round is enough when you're building the habit.</div>
+  <div class="card"><div class="row"><h2>This week's movement</h2><span class="pill">Gentle start</span></div><div id="workoutPlan"></div></div>
+  <div class="card"><h2>Workout notes</h2><textarea id="workoutNote" placeholder="Energy, modifications, what felt good…"></textarea><button class="primary" onclick="saveWorkoutNote()">Save note</button><span class="small" id="workoutSaved" style="margin-left:8px"></span></div>
+  <p class="muted">Stop if you feel pain, dizziness or unusual shortness of breath. Choose comfortable variations and build gradually.</p>
+ </main>
+
+ <main id="progress" class="page">
+  <h1>Your progress.</h1><div class="sub">Track trends, not daily perfection. Weight naturally moves up and down.</div>
+  <div class="grid">
+   <div class="card"><div class="tag">Latest weight</div><div class="metric" id="latestWeight">78.0 kg</div><div class="muted">Your most recent entry</div></div>
+   <div class="card"><div class="tag">Goal weight</div><div class="metric">58 kg</div><div class="muted">A long-term direction</div></div>
+  </div>
+  <div class="card"><h2>Log a weigh-in</h2><label class="small" for="weightDate">Date</label><input type="date" id="weightDate"><label class="small" for="weightValue">Weight (kg)</label><input type="number" id="weightValue" min="30" max="250" step=".1" placeholder="e.g. 77.8"><button class="primary" onclick="addWeight()">Add entry</button><div class="small" id="weightMessage"></div></div>
+  <div class="card"><h2>Weight trend</h2><canvas class="chart" id="weightChart" width="650" height="180"></canvas><div id="weightHistory" class="muted"></div></div>
+  <div class="card"><h2>Weekly reflection</h2><textarea id="reflection" placeholder="What went well? What would make next week easier?"></textarea><button class="primary" onclick="saveReflection()">Save reflection</button><span class="small" id="reflectionSaved" style="margin-left:8px"></span></div>
+  <div class="card"><h2>Your data belongs to you</h2><p class="muted">Entries are saved in this browser on this device. Export a backup before changing phones or browsers.</p><div class="row"><button class="secondary" onclick="exportData()">Export backup</button><label class="secondary" style="cursor:pointer">Import backup<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div></div>
+ </main>
+ <footer>Consistency over intensity · Be kind to your body.</footer>
+</div>
+<nav>
+ <button class="active" data-page="today" onclick="showPage('today',this)"><span>☀</span>Today</button>
+ <button data-page="meals" onclick="showPage('meals',this)"><span>♡</span>Meals</button>
+ <button data-page="workout" onclick="showPage('workout',this)"><span>✳</span>Move</button>
+ <button data-page="progress" onclick="showPage('progress',this)"><span>↗</span>Progress</button>
+</nav>
+<script>
+const KEY='project58-v1';
+const defaults={water:{},protein:{},checks:{},notes:{},workoutNotes:{},reflections:{},weights:[],mealChecks:{},workoutChecks:{},foodLogs:{}};
+let data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='progress')drawChart()}
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+document.getElementById('weightDate').value=today();
+const daily=['Eat a protein-rich breakfast','Include vegetables or fruit','Take a walk or do gentle movement','Take a mindful pause','Get ready for a restful night'];
+function renderChecks(){let d=data.checks[today()]||[];document.getElementById('dailyChecks').innerHTML=daily.map((x,i)=>`<label class="check"><input type="checkbox" ${d.includes(i)?'checked':''} onchange="toggleCheck(${i},this.checked)"><span>${x}</span></label>`).join('');document.getElementById('checkCount').textContent=`${d.length} / ${daily.length}`;document.getElementById('checkBar').style.width=(d.length/daily.length*100)+'%'}
+function toggleCheck(i,on){let d=data.checks[today()]||[];data.checks[today()]=on?[...new Set([...d,i])]:d.filter(x=>x!==i);save();renderChecks()}
+function changeWater(n){data.water[today()]=Math.max(0,Math.min(20,(data.water[today()]||0)+n));save();renderWater()}
+function renderWater(){let n=data.water[today()]||0;document.getElementById('waterNum').textContent=n;document.getElementById('waterBar').style.width=Math.min(100,n/8*100)+'%'}
+function setProtein(v){data.protein[today()]=+v;save();document.getElementById('proteinNum').textContent=v}
+function saveNote(){data.notes[today()]=document.getElementById('dailyNote').value;save();document.getElementById('noteSaved').textContent='Saved'}
+function saveWorkoutNote(){data.workoutNotes[today()]=document.getElementById('workoutNote').value;save();document.getElementById('workoutSaved').textContent='Saved'}
+function saveReflection(){data.reflections[today()]=document.getElementById('reflection').value;save();document.getElementById('reflectionSaved').textContent='Saved'}
+
+const foodLibrary = {
+ "1 medium roti":{cal:110,protein:3.5},
+ "½ cup cooked rice":{cal:105,protein:2},
+ "1 cup cooked rice":{cal:205,protein:4},
+ "1 cup dal":{cal:210,protein:12},
+ "1 cup rajma":{cal:220,protein:14},
+ "1 cup chole":{cal:260,protein:13},
+ "100 g paneer":{cal:290,protein:19},
+ "100 g tofu":{cal:145,protein:16},
+ "2 eggs":{cal:150,protein:13},
+ "170 g Greek yogurt":{cal:120,protein:17},
+ "1 cup plain curd":{cal:145,protein:8},
+ "1 bowl poha":{cal:250,protein:6},
+ "1 besan chilla":{cal:160,protein:7},
+ "1 cup cooked oats":{cal:155,protein:6},
+ "1 medium banana":{cal:105,protein:1.3},
+ "1 medium apple":{cal:95,protein:0.5},
+ "15 g almonds":{cal:87,protein:3.2},
+ "30 g roasted chana":{cal:120,protein:6},
+ "1 tbsp peanut butter":{cal:95,protein:4},
+ "1 cup vegetable khichdi":{cal:230,protein:8},
+ "1 dosa":{cal:170,protein:4},
+ "1 idli":{cal:60,protein:2},
+ "1 cup sambar":{cal:130,protein:6},
+ "1 cup cooked quinoa":{cal:222,protein:8},
+ "1 scoop whey protein":{cal:120,protein:24}
+};
+function setupFoodDiary(){
+ const dl=document.getElementById('foodOptions');
+ dl.innerHTML=Object.keys(foodLibrary).map(n=>`<option value="${n}">`).join('');
+ document.getElementById('foodName').addEventListener('change',fillFoodEstimate);
+ document.getElementById('foodName').addEventListener('input',fillFoodEstimate);
+ document.getElementById('foodDateLabel').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ renderFoodLog();
+}
+function fillFoodEstimate(){
+ const name=document.getElementById('foodName').value.trim(), item=foodLibrary[name];
+ if(item){document.getElementById('foodCalories').value=item.cal;document.getElementById('foodProtein').value=item.protein;}
+}
+function addFood(){
+ const name=document.getElementById('foodName').value.trim();
+ const cal=Number(document.getElementById('foodCalories').value);
+ const protein=Number(document.getElementById('foodProtein').value);
+ if(!name||!Number.isFinite(cal)||!Number.isFinite(protein)||cal<0||protein<0){
+  document.getElementById('foodSaved').textContent='Enter a food, calories and protein estimate.';return;
+ }
+ const entry={id:Date.now(),meal:document.getElementById('foodMeal').value,name,cal,protein};
+ const log=data.foodLogs[today()]||[];log.push(entry);data.foodLogs[today()]=log;save();
+ document.getElementById('foodName').value='';document.getElementById('foodCalories').value='';document.getElementById('foodProtein').value='';
+ document.getElementById('foodSaved').textContent='Added';renderFoodLog();
+}
+function removeFood(id){data.foodLogs[today()]=(data.foodLogs[today()]||[]).filter(x=>x.id!==id);save();renderFoodLog()}
+function clearFoodLog(){if(!confirm("Clear all food entries for today?"))return;data.foodLogs[today()]=[];save();renderFoodLog();document.getElementById('foodSaved').textContent='Cleared'}
+function renderFoodLog(){
+ const log=data.foodLogs[today()]||[];
+ const cal=log.reduce((s,x)=>s+x.cal,0),pro=log.reduce((s,x)=>s+x.protein,0);
+ document.getElementById('foodCalTotal').textContent=Math.round(cal).toLocaleString();
+ document.getElementById('foodProteinTotal').textContent=pro.toFixed(1).replace(/\.0$/,'');
+ const groups=['Breakfast','Lunch','Snack','Dinner'];
+ document.getElementById('foodLog').innerHTML=log.length?groups.map(g=>{
+  const items=log.filter(x=>x.meal===g);if(!items.length)return '';
+  return `<div style="margin:10px 0"><div class="tag">${g}</div>${items.map(x=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;flex:1">${x.name}<div class="small">${Math.round(x.cal)} kcal · ${x.protein} g protein</div></div><button class="secondary" onclick="removeFood(${x.id})" aria-label="Remove ${x.name}">×</button></div>`).join('')}</div>`;
+ }).join(''):`<p class="muted">Nothing logged yet. Add your first meal above.</p>`;
+}
+
+const meals=[
+['Monday','Egg bhurji + whole-grain toast','Dal, 1–2 rotis, Greek yogurt + salad','Apple + a few almonds','Paneer bhurji + roti + vegetables'],
+['Tuesday','Besan chilla + Greek yogurt','Rajma + rice + salad','Greek yogurt + berries','Tofu and vegetable stir-fry + rice'],
+['Wednesday','Eggs + Greek yogurt + fruit','Chole + roti + vegetables','Roasted chana + fruit','Moong dal khichdi + Greek yogurt'],
+['Thursday','Eggs, toast + fruit','Paneer tikka + roti + salad','Greek yogurt','Dal, rice, sabzi + raita'],
+['Friday','Vegetable oats + eggs','Dal, roti, yogurt + sabzi','Apple + measured peanut butter','Egg bhurji + roti + vegetables'],
+['Saturday','Moong dal chilla + yogurt','Chickpea and paneer bowl','Fruit + a few almonds','Tofu curry + rice + vegetables'],
+['Sunday','Eggs, toast + fruit','Dal, roti, rice, sabzi + curd','Greek yogurt + berries','Paneer or tofu curry + roti + salad']];
+function renderMeals(){document.getElementById('mealPlan').innerHTML=meals.map((m,i)=>`<details class="mealday" ${i===0?'open':''}><summary>${m[0]}</summary>${['Breakfast','Lunch','Snack','Dinner'].map((label,j)=>{let id=i+'-'+j;return `<label class="meal check"><input type="checkbox" ${data.mealChecks[id]?'checked':''} onchange="data.mealChecks['${id}']=this.checked;save()"><span><b>${label}</b>${m[j+1]}</span></label>`}).join('')}</details>`).join('')}
+const workouts=[
+['Monday · Full body','2 rounds as comfortable: 10 squats · 8 wall push-ups · 12 glute bridges · 8 bird dogs per side · 15–20 sec plank'],
+['Tuesday · Yoga + walk','20–30 minutes of yoga and an easy walk if you feel up to it.'],
+['Wednesday · Lower body','2 rounds: 10 squats · 8 reverse lunges per side (or supported) · 12 glute bridges · 12 calf raises · 15 sec wall sit'],
+['Thursday · Mobility','Gentle yoga, stretching or a relaxed recovery day.'],
+['Friday · Full body','2 rounds: 10 squats · 8 incline push-ups · 10 rows (with a safe light weight) · 12 glute bridges · 8 dead bugs per side'],
+['Saturday · Walk','30–45 minutes at a comfortable pace, or split into shorter walks.'],
+['Sunday · Rest','Rest, or gentle stretching if it feels good.']];
+function renderWorkouts(){document.getElementById('workoutPlan').innerHTML=workouts.map((w,i)=>`<label class="check"><input type="checkbox" ${data.workoutChecks[i]?'checked':''} onchange="data.workoutChecks[${i}]=this.checked;save()"><span><b>${w[0]}</b><div class="muted">${w[1]}</div></span></label>`).join('')}
+function addWeight(){let v=Number(document.getElementById('weightValue').value),d=document.getElementById('weightDate').value;if(!v||v<30||v>250||!d){document.getElementById('weightMessage').textContent='Enter a valid date and weight.';return}data.weights=data.weights.filter(x=>x.date!==d);data.weights.push({date:d,value:v});data.weights.sort((a,b)=>a.date.localeCompare(b.date));save();document.getElementById('weightMessage').textContent='Entry saved.';renderWeights();drawChart()}
+function renderWeights(){let w=data.weights;document.getElementById('latestWeight').textContent=(w.length?w[w.length-1].value:78).toFixed(1)+' kg';document.getElementById('weightHistory').innerHTML=w.length?w.slice().reverse().map(x=>`${x.date}: <b>${x.value.toFixed(1)} kg</b>`).join('<br>'):'No weigh-ins yet. Add your first entry when ready.'}
+function drawChart(){let c=document.getElementById('weightChart'),ctx=c.getContext('2d'),w=data.weights;ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#e9dfd4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(35,15);ctx.lineTo(35,150);ctx.lineTo(630,150);ctx.stroke();if(!w.length){ctx.fillStyle='#81786d';ctx.font='15px sans-serif';ctx.fillText('Your entries will appear here.',190,90);return}let vals=w.map(x=>x.value),min=Math.min(...vals,58)-1,max=Math.max(...vals,78)+1;ctx.strokeStyle='#786276';ctx.lineWidth=3;ctx.beginPath();w.forEach((p,i)=>{let x=40+(w.length===1?0:i/(w.length-1)*580),y=145-(p.value-min)/(max-min)*115;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();w.forEach((p,i)=>{let x=40+(w.length===1?0:i/(w.length-1)*580),y=145-(p.value-min)/(max-min)*115;ctx.fillStyle='#d7b56d';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()})}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project58-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...defaults,...JSON.parse(r.result)};save();location.reload()}catch{alert('That backup file could not be read.')}};r.readAsText(f)}
+renderChecks();renderWater();document.getElementById('proteinNum').textContent=data.protein[today()]||0;document.getElementById('proteinRange').value=data.protein[today()]||0;document.getElementById('dailyNote').value=data.notes[today()]||'';document.getElementById('workoutNote').value=data.workoutNotes[today()]||'';document.getElementById('reflection').value=data.reflections[today()]||'';renderMeals();renderWorkouts();renderWeights();drawChart();setupFoodDiary();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
